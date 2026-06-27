@@ -1,0 +1,145 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                  🌱 PLANT APP - QUICK SETUP GUIDE 🌱                         ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+✅ EVERYTHING IS READY! Follow these 3 simple steps:
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE DATABASE (Run Once)
+───────────────────────────────────────────────────────────────────────────────
+
+Method 1 - Automatic (Recommended):
+  • Double-click: setup.bat
+  • It will create database + install npm packages automatically
+  • Wait until it finishes
+
+Method 2 - Manual:
+  • Open MySQL Command Prompt
+  • Run: mysql -u root
+  • Copy-paste all content from: setup_database.sql
+  • Verify: SHOW TABLES; SHOW DATABASES;
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 2: START BACKEND SERVER (Terminal 1)
+───────────────────────────────────────────────────────────────────────────────
+
+Open Command Prompt or PowerShell:
+
+  cd backend
+  npm start
+
+Expected Output:
+  ✓ Server running on http://localhost:3000
+  ✓ Connected to MySQL database
+
+DO NOT close this terminal - keep it running!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 3: RUN FLUTTER APP (Terminal 2)
+───────────────────────────────────────────────────────────────────────────────
+
+Open new Command Prompt or PowerShell:
+
+  cd plant_mobile_app
+  flutter run -d chrome
+
+The app will open in Chrome
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 4: LOGIN
+───────────────────────────────────────────────────────────────────────────────
+
+Use these credentials:
+
+  USER LOGIN:
+    Email: user@example.com
+    Password: password123
+
+  ADMIN LOGIN:
+    Email: admin@example.com
+    Password: admin123
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ WHAT YOU'LL SEE
+───────────────────────────────────────────────────────────────────────────────
+
+✓ Landing page with map
+✓ 5 plants from MySQL database
+✓ Plant location markers
+✓ Plant details when clicked
+✓ Reviews and ratings
+✓ Create requests
+✓ All data synced with MySQL
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛠️ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────────────────────
+
+Problem: "Port 3000 already in use"
+  Solution: Kill process - taskkill /PID <PID> /F
+  Or change PORT in backend/.env
+
+Problem: "Cannot connect to database"
+  Solution: Make sure MySQL service is running
+  Check: MySQL password is blank (no password for root)
+
+Problem: "npm ERR! not found"
+  Solution: Install Node.js from nodejs.org
+
+Problem: "App shows fallback sample data"
+  Solution: 
+  • Make sure backend is running (npm start)
+  • Check http://localhost:3000/api/plants in browser
+  • If error, check backend logs
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 ARCHITECTURE
+───────────────────────────────────────────────────────────────────────────────
+
+  Flutter App (Web/Android/iOS)
+         ↓ HTTP Requests
+  Node.js Express Backend (localhost:3000)
+         ↓ SQL Queries
+  MySQL Database (localhost:3306)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS (For Testing)
+───────────────────────────────────────────────────────────────────────────────
+
+Get all plants:
+  http://localhost:3000/api/plants
+
+Get all requests:
+  http://localhost:3000/api/requests
+
+Login:
+  POST http://localhost:3000/api/auth/login
+  Body: {"email":"user@example.com","password":"password123"}
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📂 KEY FILES
+───────────────────────────────────────────────────────────────────────────────
+
+App:            lib/main.dart
+Backend:        backend/server.js
+Database:       backend/database.sql
+Config:         backend/.env
+Packages:       pubspec.yaml (Flutter), package.json (Node.js)
+Setup Script:   setup.bat
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ READY! Start with setup.bat or follow Steps 1-3 above.
+
+Questions? Check the terminal output - errors usually tell you what's wrong!
+
+═══════════════════════════════════════════════════════════════════════════════

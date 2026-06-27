@@ -1,0 +1,156 @@
+═══════════════════════════════════════════════════════════════
+  🌱 PLANT MOBILE APP - QUICK START GUIDE 🌱
+═══════════════════════════════════════════════════════════════
+
+📋 PREREQUISITES (Download & Install Once)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Node.js (v14+)  → https://nodejs.org/
+2. MySQL (v5.7+)   → https://www.mysql.com/
+3. Flutter         → https://flutter.dev/
+
+Verify installations:
+  node --version
+  npm --version
+  mysql --version
+  flutter --version
+
+
+🗄️ DATABASE SETUP (One-Time)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open MySQL Command Prompt:
+   mysql -u root -p
+
+2. Enter your MySQL password when prompted
+
+3. Copy-paste contents of: backend/database.sql
+
+4. Exit MySQL:
+   exit
+
+
+⚙️ BACKEND CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Edit: backend/.env
+
+2. Update password:
+   DB_PASSWORD=root123    (use your MySQL password)
+
+3. Other defaults can stay same
+
+
+🚀 START BACKEND (Each Session)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open PowerShell in backend folder:
+
+  cd backend
+  npm install
+  npm start
+
+Expected output:
+  ✓ Server running on http://localhost:3000
+  ✓ Connected to MySQL database
+
+
+📱 START FLUTTER APP (New PowerShell Terminal)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open PowerShell in project root:
+
+  flutter run -d chrome
+
+App will open in Chrome
+
+
+🔐 LOGIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Email:    user@example.com
+Password: password123
+
+Or Admin:
+Email:    admin@example.com
+Password: admin123
+
+
+✅ VERIFY IT'S WORKING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+□ Backend shows "Server running on http://localhost:3000"
+□ App opens in Chrome
+□ Can login with credentials above
+□ Plant list displays from database
+□ Map shows plant locations
+
+
+🛠️ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Problem: "Cannot connect to database"
+Solution: Check MySQL password in backend/.env
+
+Problem: "Port 3000 already in use"
+Solution: taskkill /PID <PID> /F  (Windows)
+
+Problem: "npm: command not found"
+Solution: Reinstall Node.js from nodejs.org
+
+Problem: App shows sample data
+Solution: Backend not running. Check npm start
+
+
+📊 DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: plant_mobile_app
+
+Tables:
+  • users           (login accounts)
+  • plants          (plant catalog)
+  • plant_requests  (user requests)
+  • reviews         (user reviews)
+
+
+🔌 API ENDPOINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Base URL: http://localhost:3000/api
+
+Auth:
+  POST   /auth/login
+  POST   /auth/register
+  GET    /auth/me
+
+Plants:
+  GET    /plants
+  GET    /plants/:id
+  POST   /plants
+  PUT    /plants/:id
+  DELETE /plants/:id
+
+Requests:
+  GET    /requests
+  POST   /requests
+  PUT    /requests/:id
+  DELETE /requests/:id
+
+Reviews:
+  GET    /reviews
+  POST   /reviews
+  DELETE /reviews/:id
+
+
+📂 KEY FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+lib/main.dart              → Flutter app
+backend/server.js          → API server
+backend/.env               → Config (EDIT THIS!)
+backend/database.sql       → Database schema
+COMPLETE_SETUP.md          → Full instructions
+MIGRATION_SUMMARY.md       → What changed
+
+
+📞 HELP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Check terminal output for error messages
+Most errors are explained in the output
+
+Detailed help: See COMPLETE_SETUP.md
+
+
+═══════════════════════════════════════════════════════════════
+              YOU'RE ALL SET! HAPPY PLANTING! 🌿
+═══════════════════════════════════════════════════════════════
